@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>2027 尾牙晚宴邀請函</title>
+
+<!-- LINE / 社群聊天室預覽卡片設定 (Open Graph) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="2027 尾牙晚宴邀請函">
+<meta property="og:description" content="116年01月29日(五) 18:30準時開席｜台南福爾摩沙遊艇酒店 湖光廳（點擊開啟，按住卡片翻面查看摸彩須知）">
+<meta property="og:url" content="https://github.io">
+<meta property="og:image" content="https://github.io">
+<meta property="og:image:type" content="image/jpeg">
+
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: radial-gradient(circle at center, #3b080c 0%, #1a0305 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+    overflow: hidden;
+  }
+
+  .scene {
+    width: min(88vw, 400px);
+    aspect-ratio: 3 / 4;
+    perspective: 1200px;
+    cursor: pointer;
+    touch-action: none;
+  }
+
+  .card {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.65s cubic-bezier(0.23, 1, 0.32, 1);
+    border-radius: 14px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 20px rgba(212, 175, 55, 0.25);
+  }
+
+  .card.is-flipped {
+    transform: rotateY(180deg);
+  }
+
+  .face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 14px;
+    overflow: hidden;
+    background-color: #6b0f16;
+  }
+
+  .face img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+  }
+
+  .face.back {
+    transform: rotateY(180deg);
+  }
+
+  .hint {
+    margin-top: 18px;
+    color: #f3d999;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    opacity: 0.9;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="scene" id="cardScene">
+    <div class="card" id="card">
+      <div class="face front">
+        <img src="front.jpg" alt="尾牙晚宴邀請函正面">
+      </div>
+      <div class="face back">
+        <img src="back.jpg" alt="尾牙晚宴須知與抽獎說明背面">
+      </div>
+    </div>
+  </div>
+
+  <div class="hint" id="hintText">👆 按住卡片不放，查看抽獎與入場說明</div>
+
+  <script>
+    const scene = document.getElementById('cardScene');
+    const card = document.getElementById('card');
+    const hintText = document.getElementById('hintText');
+
+    function showBack(e) {
+      if (e.cancelable) e.preventDefault();
+      card.classList.add('is-flipped');
+      hintText.textContent = '✨ 放開手指返回邀請函正面';
+    }
+
+    function showFront() {
+      card.classList.remove('is-flipped');
+      hintText.textContent = '👆 按住卡片不放，查看抽獎與入場說明';
+    }
+
+    scene.addEventListener('touchstart', showBack, { passive: false });
+    scene.addEventListener('touchend', showFront);
+    scene.addEventListener('touchcancel', showFront);
+
+    scene.addEventListener('mousedown', showBack);
+    window.addEventListener('mouseup', showFront);
+
+    scene.addEventListener('contextmenu', (e) => e.preventDefault());
+  </script>
+
+</body>
+</html>
