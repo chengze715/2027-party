@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>尾牙邀請函群組發送器</title>
+<script charset="utf-8" src="https://line-scdn.net"></script>
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: #1a0305;
+    color: #f3d999;
+    font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+  }
+  .box {
+    background: #3b080c;
+    border: 1px solid #d4af37;
+    border-radius: 16px;
+    padding: 28px 20px;
+    max-width: 360px;
+    width: 100%;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+  }
+  h2 { font-size: 20px; margin-bottom: 12px; color: #fff; }
+  p { font-size: 14px; line-height: 1.6; margin-bottom: 24px; color: #f3d999; }
+  button {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #3b080c;
+    background: linear-gradient(135deg, #f3d999, #d4af37);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  #status { margin-top: 16px; font-size: 13px; color: #ffcccc; word-break: break-all; }
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h2>🎊 尾牙邀請函發送器</h2>
+  <p>點擊下方按鈕選擇要發送的 LINE 群組或好友，將會傳送一張隱藏網址的「尾牙活動」互動卡片。</p>
+  <button id="sendBtn" disabled>正在連線 LINE...</button>
+  <div id="status"></div>
+</div>
+
+<script>
+  // ⚠️ 請將下方引號內的文字，替換成你的真實 LIFF ID（例如：2006543210-XyZ12345）
+  const MY_LIFF_ID = "2013405863-7AeJL3Vc";
+
+  const sendBtn = document.getElementById('sendBtn');
+  const statusDiv = document.getElementById('status');
+
+  // 設計發送到群組的 Flex Message 卡片（酒紅燙金風格 +「尾牙活動」按鈕）
+  const flexMessage = [
+    {
+      type: "flex",
+      altText: "2027 尾牙晚宴邀請函（點擊查看活動詳情與摸彩規則）",
+      contents: {
+        type: "bubble",
+        hero: {
+          type: "image",
+          url: "https://github.io",
+          size: "full",
+          aspectRatio: "3:4",
+          aspectMode: "cover",
+          action: {
+            type: "uri",
+            label: "尾牙活動",
+            uri: "https://github.io"
+          }
+        },
+        body: {
+          type: "box",
+          layout: "vertical",
+          backgroundColor: "#6B0F16",
+          contents: [
+            {
+              type: "text",
+              text: "2027 尾牙晚宴邀請函",
+              weight: "bold",
+              size: "lg",
+              color: "#F3D999"
+            },
+            {
+              type: "text",
+              text: "116年01月29日(五) 18:30準時開席\n台南福爾摩沙遊艇酒店 湖光廳",
+              size: "xs",
+              color: "#FFF5E4",
+              wrap: true,
+              margin: "sm"
+            }
+          ]
+        },
+        footer: {
+          type: "box",
+          layout: "vertical",
+          backgroundColor: "#6B0F16",
+          contents: [
+            {
+              type: "button",
+              style: "primary",
+              color: "#D4AF37",
+              action: {
+                type: "uri",
+                label: "尾牙活動",
+                uri: "https://github.io"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ];
+
+  async function init() {
+    try {
+      await liff.init({ liffId: MY_LIFF_ID });
+      if (!liff.isLoggedIn()) {
+        liff.login();
+        return;
+      }
+      sendBtn.disabled = false;
+      sendBtn.textContent = "📤 選擇群組並發送邀請函";
+    } catch (err) {
+      statusDiv.textContent = "初始化失敗：" + err.message;
+    }
+  }
+
+  sendBtn.addEventListener('click', async () => {
+    try {
+      const res = await liff.shareTargetPicker(flexMessage);
+      if (res) {
+        statusDiv.style.color = "#a8ffba";
+        statusDiv.textContent = "✅ 已成功發送到指定聊天室！";
+      } else {
+        statusDiv.textContent = "已取消發送";
+      }
+    } catch (err) {
+      statusDiv.style.color = "#ffcccc";
+      statusDiv.textContent = "發送失敗：" + err.message + "（請確認後台 Share target picker 已開啟）";
+    }
+  });
+
+  init();
+</script>
+
+</body>
+</html>
