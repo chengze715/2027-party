@@ -55,13 +55,14 @@
 </div>
 
 <script>
-  // ⚠️ 請將下方引號內的文字，替換成你的真實 LIFF ID（例如：2006543210-XyZ12345）
   const MY_LIFF_ID = "2013405863-7AeJL3Vc";
+  const BASE_URL = "https://github.io";
+  const TARGET_URL = BASE_URL + "?openExternalBrowser=0";
+  const HERO_IMAGE = BASE_URL + "front.jpg";
 
   const sendBtn = document.getElementById('sendBtn');
   const statusDiv = document.getElementById('status');
 
-  // 設計發送到群組的 Flex Message 卡片（酒紅燙金風格 +「尾牙活動」按鈕）
   const flexMessage = [
     {
       type: "flex",
@@ -70,14 +71,14 @@
         type: "bubble",
         hero: {
           type: "image",
-          url: "https://github.io",
+          url: HERO_IMAGE,
           size: "full",
           aspectRatio: "3:4",
           aspectMode: "cover",
           action: {
             type: "uri",
             label: "尾牙活動",
-            uri: "https://github.io"
+            uri: TARGET_URL
           }
         },
         body: {
@@ -114,7 +115,7 @@
               action: {
                 type: "uri",
                 label: "尾牙活動",
-                uri: "https://github.io"
+                uri: TARGET_URL
               }
             }
           ]
@@ -125,6 +126,9 @@
 
   async function init() {
     try {
+      if (typeof liff === 'undefined') {
+        throw new Error("LINE SDK 載入失敗，請確認網路連線");
+      }
       await liff.init({ liffId: MY_LIFF_ID });
       if (!liff.isLoggedIn()) {
         liff.login();
