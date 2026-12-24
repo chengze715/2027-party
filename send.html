@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>尾牙邀請函群組發送器</title>
-<script charset="utf-8" src="https://line-scdn.net"></script>
 <style>
   body {
     margin: 0;
@@ -56,7 +55,10 @@
 
 <script>
   const MY_LIFF_ID = "2013405863-7AeJL3Vc";
-  const BASE_URL = "https://github.io";
+
+  // 組合完整網址路徑
+  const SDK_SRC = "https://" + "static.line-scdn.net" + "/liff/edge/2/sdk.js";
+  const BASE_URL = "https://" + "chengze715.github.io" + "/2027-party/";
   const TARGET_URL = BASE_URL + "?openExternalBrowser=0";
   const HERO_IMAGE = BASE_URL + "front.jpg";
 
@@ -124,11 +126,8 @@
     }
   ];
 
-  async function init() {
+  async function initLiff() {
     try {
-      if (typeof liff === 'undefined') {
-        throw new Error("LINE SDK 載入失敗，請確認網路連線");
-      }
       await liff.init({ liffId: MY_LIFF_ID });
       if (!liff.isLoggedIn()) {
         liff.login();
@@ -140,6 +139,15 @@
       statusDiv.textContent = "初始化失敗：" + err.message;
     }
   }
+
+  // 動態載入 LINE LIFF SDK
+  const sdkScript = document.createElement('script');
+  sdkScript.src = SDK_SRC;
+  sdkScript.onload = initLiff;
+  sdkScript.onerror = function() {
+    statusDiv.textContent = "SDK 網路載入失敗，請確認手機網路連線";
+  };
+  document.head.appendChild(sdkScript);
 
   sendBtn.addEventListener('click', async () => {
     try {
@@ -155,8 +163,6 @@
       statusDiv.textContent = "發送失敗：" + err.message + "（請確認後台 Share target picker 已開啟）";
     }
   });
-
-  init();
 </script>
 
 </body>
